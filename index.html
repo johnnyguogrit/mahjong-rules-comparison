@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>中国地区麻将规则对比分析报告</title>
+<!-- Bootstrap CSS -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet"/>
+<!-- Bootstrap Icons -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css" rel="stylesheet"/>
+<!-- Chart.js -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<!-- 自定义样式 -->
+<link href="css/style.css" rel="stylesheet"/>
+</head>
+<body data-bs-offset="70" data-bs-spy="scroll" data-bs-target="#navbar" style="padding-bottom: 50px;">
+<!-- 导航栏 -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-chinese-red fixed-top" id="navbar">
+<div class="container">
+<a class="navbar-brand fw-bold" href="#home">
+<i class="bi bi-grid-3x3-gap-fill me-2"></i>
+                麻将规则对比分析
+            </a>
+<button class="navbar-toggler" data-bs-target="#navbarNav" data-bs-toggle="collapse" type="button">
+<span class="navbar-toggler-icon"></span>
+</button>
+<div class="collapse navbar-collapse" id="navbarNav">
+<ul class="navbar-nav ms-auto">
+<li class="nav-item">
+<a class="nav-link" href="#home">首页</a>
+</li>
+<li class="nav-item">
+<a class="nav-link" href="#culture">文化背景</a>
+</li>
+<li class="nav-item">
+<a class="nav-link" href="#rules">规则对比</a>
+</li>
+<li class="nav-item">
+<a class="nav-link" href="#demo">交互演示</a>
+</li>
+<li class="nav-item">
+<a class="nav-link" href="#analysis">数据分析</a>
+</li>
+</ul>
+</div>
+</div>
+</nav>
+<!-- 首页横幅 -->
+<section class="hero-section" id="home">
+<div class="container">
+<div class="row align-items-center min-vh-100">
+<div class="col-lg-6">
+<div class="hero-content">
+<h1 class="display-4 fw-bold text-chinese-red mb-4">
+                            中国地区麻将规则
+                            <span class="text-gold">对比分析报告</span>
+</h1>
+<p class="lead mb-4">
+                            深入探索广东、上海、四川三地麻将文化差异，
+                            全面解析规则特色与地方文化内涵
+                        </p>
+<div class="hero-buttons">
+<a class="btn btn-chinese-red btn-lg me-3" href="#rules">
+<i class="bi bi-table me-2"></i>查看规则对比
+                            </a>
+<a class="btn btn-outline-chinese-red btn-lg" href="#demo">
+<i class="bi bi-play-circle me-2"></i>交互演示
+                            </a>
+</div>
+</div>
+</div>
+<div class="col-lg-6">
+<div class="hero-image text-center">
+<div class="mahjong-tiles-display">
+<div class="tile-row">
+<div class="mahjong-tile">万</div>
+<div class="mahjong-tile">筒</div>
+<div class="mahjong-tile">条</div>
+</div>
+<div class="tile-row">
+<div class="mahjong-tile honor">东</div>
+<div class="mahjong-tile honor">南</div>
+<div class="mahjong-tile honor">西</div>
+<div class="mahjong-tile honor">北</div>
+</div>
+<div class="tile-row">
+<div class="mahjong-tile dragon">中</div>
+<div class="mahjong-tile dragon">发</div>
+<div class="mahjong-tile dragon">白</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- 文化背景 -->
+<section class="py-5 bg-light" id="culture">
+<div class="container">
+<div class="row">
+<div class="col-12">
+<h2 class="section-title text-center mb-5">
+<span class="chinese-pattern">麻将文化溯源</span>
+</h2>
+</div>
+</div>
+<!-- 历史时间线 -->
+<div class="row mb-5">
+<div class="col-12">
+<div class="timeline">
+<div class="timeline-item">
+<div class="timeline-marker"></div>
+<div class="timeline-content">
+<h4>明末清初</h4>
+<p>麻将起源于马吊牌和纸牌游戏，最初在宁波、闽粤等地区传播</p>
+</div>
+</div>
+<div class="timeline-item">
+<div class="timeline-marker"></div>
+<div class="timeline-content">
+<h4>19世纪末</h4>
+<p>麻将规则逐渐成型，开始在全国范围内流行</p>
+</div>
+</div>
+<div class="timeline-item">
+<div class="timeline-marker"></div>
+<div class="timeline-content">
+<h4>20世纪初</h4>
+<p>各地区形成独特的麻将规则和文化特色</p>
+</div>
+</div>
+<div class="timeline-item">
+<div class="timeline-marker"></div>
+<div class="timeline-content">
+<h4>现代</h4>
+<p>麻将成为中国传统文化的重要组成部分，承载深厚文化内涵</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- 文化内涵 -->
+<div class="row">
+<div class="col-md-6 mb-4">
+<div class="culture-card">
+<div class="card-header bg-chinese-red text-white">
+<h5 class="mb-0"><i class="bi bi-flower1 me-2"></i>四君子花牌</h5>
+</div>
+<div class="card-body">
+<div class="row">
+<div class="col-6 mb-3">
+<div class="flower-item">
+<strong>梅</strong> - 高洁傲岸
+                                    </div>
+</div>
+<div class="col-6 mb-3">
+<div class="flower-item">
+<strong>兰</strong> - 幽雅空灵
+                                    </div>
+</div>
+<div class="col-6 mb-3">
+<div class="flower-item">
+<strong>竹</strong> - 虚心有节
+                                    </div>
+</div>
+<div class="col-6 mb-3">
+<div class="flower-item">
+<strong>菊</strong> - 冷艳清贞
+                                    </div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="col-md-6 mb-4">
+<div class="culture-card">
+<div class="card-header bg-gold text-dark">
+<h5 class="mb-0"><i class="bi bi-calendar-week me-2"></i>数字文化巧合</h5>
+</div>
+<div class="card-body">
+<ul class="list-unstyled">
+<li class="mb-2">
+<i class="bi bi-check-circle text-success me-2"></i>
+                                    每人起手13张牌，4人共52张
+                                </li>
+<li class="mb-2">
+<i class="bi bi-check-circle text-success me-2"></i>
+                                    暗合一年52周的自然规律
+                                </li>
+<li class="mb-2">
+<i class="bi bi-check-circle text-success me-2"></i>
+                                    最初牌面图案源自《水浒传》108条好汉
+                                </li>
+<li class="mb-2">
+<i class="bi bi-check-circle text-success me-2"></i>
+                                    体现中国传统文化的智慧结晶
+                                </li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- 规则对比 -->
+<section class="py-5" id="rules">
+<div class="container">
+<div class="row">
+<div class="col-12">
+<h2 class="section-title text-center mb-5">
+<span class="chinese-pattern">三地规则对比</span>
+</h2>
+</div>
+</div>
+<!-- 筛选器 -->
+<div class="row mb-4">
+<div class="col-12">
+<div class="filter-panel bg-light p-4 rounded">
+<div class="row">
+<div class="col-md-4 mb-3">
+<label class="form-label fw-bold">选择地区</label>
+<div class="region-filters">
+<div class="form-check form-check-inline">
+<input checked="" class="form-check-input" id="guangdong" type="checkbox" value="guangdong"/>
+<label class="form-check-label" for="guangdong">广东</label>
+</div>
+<div class="form-check form-check-inline">
+<input checked="" class="form-check-input" id="shanghai" type="checkbox" value="shanghai"/>
+<label class="form-check-label" for="shanghai">上海</label>
+</div>
+<div class="form-check form-check-inline">
+<input checked="" class="form-check-input" id="sichuan" type="checkbox" value="sichuan"/>
+<label class="form-check-label" for="sichuan">四川</label>
+</div>
+</div>
+</div>
+<div class="col-md-4 mb-3">
+<label class="form-label fw-bold">规则类型</label>
+<select class="form-select" id="ruleTypeFilter">
+<option value="all">全部规则</option>
+<option value="basic">基本规则</option>
+<option value="special">特色玩法</option>
+<option value="scoring">计分方式</option>
+</select>
+</div>
+<div class="col-md-4 mb-3">
+<label class="form-label fw-bold">复杂度</label>
+<select class="form-select" id="complexityFilter">
+<option value="all">全部</option>
+<option value="simple">简单</option>
+<option value="medium">中等</option>
+<option value="complex">复杂</option>
+</select>
+</div>
+</div>
+<div class="row">
+<div class="col-12">
+<button class="btn btn-chinese-red me-2" onclick="applyFilters()">
+<i class="bi bi-funnel me-2"></i>应用筛选
+                                </button>
+<button class="btn btn-outline-secondary" onclick="resetFilters()">
+<i class="bi bi-arrow-clockwise me-2"></i>重置
+                                </button>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- 对比表格 -->
+<div class="row">
+<div class="col-12">
+<div class="table-responsive">
+<table class="table table-bordered table-hover comparison-table">
+<thead class="table-chinese-red">
+<tr>
+<th width="20%">对比项目</th>
+<th width="26%">广东麻将</th>
+<th width="27%">上海麻将</th>
+<th width="27%">四川麻将</th>
+</tr>
+</thead>
+<tbody id="comparisonTableBody">
+<tr>
+<td class="fw-bold bg-light">牌数</td>
+<td>136张（无花牌）</td>
+<td>144张（含花牌）</td>
+<td>108张（无字牌中的风牌和箭牌）</td>
+</tr>
+<tr>
+<td class="fw-bold bg-light">起手牌</td>
+<td>庄家14张，闲家13张</td>
+<td>标准配置</td>
+<td>每人13张</td>
+</tr>
+<tr>
+<td class="fw-bold bg-light">吃牌规则</td>
+<td>可吃（仅下家）</td>
+<td>可吃</td>
+<td><span class="text-danger fw-bold">不可吃牌</span></td>
+</tr>
+<tr>
+<td class="fw-bold bg-light">特殊要求</td>
+<td>无特殊限制</td>
+<td><span class="text-primary fw-bold">必须先敲（报听）</span></td>
+<td><span class="text-warning fw-bold">缺一门规则</span></td>
+</tr>
+<tr>
+<td class="fw-bold bg-light">胡牌门槛</td>
+<td>任何牌型均可胡（鸡胡）</td>
+<td><span class="text-info fw-bold">至少碰碰胡及以上番型</span></td>
+<td>需符合缺一门要求</td>
+</tr>
+<tr>
+<td class="fw-bold bg-light">计分特色</td>
+<td>番制系统（1-8番）</td>
+<td>基数+倍增率</td>
+<td>番数+底分+杠牌</td>
+</tr>
+<tr>
+<td class="fw-bold bg-light">封顶规则</td>
+<td>5番爆胡封顶</td>
+<td>40个筹码辣子封顶</td>
+<td>地区差异大</td>
+</tr>
+<tr>
+<td class="fw-bold bg-light">特色玩法</td>
+<td>一炮三响、杠上开花</td>
+<td>敲麻制度、包三口</td>
+<td>血战到底、刮风下雨</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+<!-- 地区特色卡片 -->
+<div class="row mt-5">
+<div class="col-md-4 mb-4">
+<div class="region-card guangdong-card">
+<div class="card-header">
+<h5 class="mb-0">
+<i class="bi bi-geo-alt-fill me-2"></i>广东麻将
+                            </h5>
+</div>
+<div class="card-body">
+<div class="complexity-badge mb-3">
+<span class="badge bg-warning">中等复杂</span>
+</div>
+<h6 class="text-chinese-red">核心特色</h6>
+<ul class="feature-list">
+<li>番制系统精细化</li>
+<li>牌型丰富多样</li>
+<li>爆胡封顶机制</li>
+<li>一炮三响规则</li>
+</ul>
+<h6 class="text-chinese-red mt-3">适合人群</h6>
+<p class="small">喜欢精确计算和丰富牌型的玩家</p>
+</div>
+</div>
+</div>
+<div class="col-md-4 mb-4">
+<div class="region-card shanghai-card">
+<div class="card-header">
+<h5 class="mb-0">
+<i class="bi bi-geo-alt-fill me-2"></i>上海麻将
+                            </h5>
+</div>
+<div class="card-body">
+<div class="complexity-badge mb-3">
+<span class="badge bg-danger">最复杂</span>
+</div>
+<h6 class="text-chinese-red">核心特色</h6>
+<ul class="feature-list">
+<li>敲麻（报听）制度</li>
+<li>高胡牌门槛</li>
+<li>花分计算系统</li>
+<li>包三口规则</li>
+</ul>
+<h6 class="text-chinese-red mt-3">适合人群</h6>
+<p class="small">喜欢策略思考和高技巧性的玩家</p>
+</div>
+</div>
+</div>
+<div class="col-md-4 mb-4">
+<div class="region-card sichuan-card">
+<div class="card-header">
+<h5 class="mb-0">
+<i class="bi bi-geo-alt-fill me-2"></i>四川麻将
+                            </h5>
+</div>
+<div class="card-body">
+<div class="complexity-badge mb-3">
+<span class="badge bg-success">相对简单</span>
+</div>
+<h6 class="text-chinese-red">核心特色</h6>
+<ul class="feature-list">
+<li>缺一门规则</li>
+<li>不可吃牌</li>
+<li>刮风下雨（杠牌）</li>
+<li>血战到底</li>
+</ul>
+<h6 class="text-chinese-red mt-3">适合人群</h6>
+<p class="small">喜欢轻松娱乐和地方特色的玩家</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- 交互演示 -->
+<section class="py-5 bg-light" id="demo">
+<div class="container">
+<div class="row">
+<div class="col-12">
+<h2 class="section-title text-center mb-5">
+<span class="chinese-pattern">交互式规则演示</span>
+</h2>
+</div>
+</div>
+<!-- 演示控制面板 -->
+<div class="row mb-4">
+<div class="col-12">
+<div class="demo-control-panel bg-white p-4 rounded shadow-sm">
+<div class="row">
+<div class="col-md-4 mb-3">
+<label class="form-label fw-bold">选择地区</label>
+<select class="form-select" id="demoRegion">
+<option value="guangdong">广东麻将</option>
+<option value="shanghai">上海麻将</option>
+<option value="sichuan">四川麻将</option>
+</select>
+</div>
+<div class="col-md-4 mb-3">
+<label class="form-label fw-bold">演示规则</label>
+<select class="form-select" id="demoRule">
+<option value="basic">基本胡牌</option>
+<option value="special">特色规则</option>
+<option value="scoring">计分演示</option>
+</select>
+</div>
+<div class="col-md-4 mb-3">
+<label class="form-label fw-bold">操作</label>
+<div>
+<button class="btn btn-chinese-red me-2" onclick="startDemo()">
+<i class="bi bi-play-fill me-2"></i>开始演示
+                                    </button>
+<button class="btn btn-outline-secondary" onclick="resetDemo()">
+<i class="bi bi-arrow-clockwise me-2"></i>重置
+                                    </button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- 演示区域 -->
+<div class="row">
+<div class="col-lg-8 mb-4">
+<div class="demo-area bg-white p-4 rounded shadow-sm">
+<h5 class="mb-3">牌型演示区</h5>
+<div class="demo-cards-container" id="demoCards">
+<!-- 演示牌型将在这里显示 -->
+<div class="demo-hand">
+<div class="card-group">
+<div class="demo-card">一万</div>
+<div class="demo-card">二万</div>
+<div class="demo-card">三万</div>
+</div>
+<div class="card-group">
+<div class="demo-card">四筒</div>
+<div class="demo-card">五筒</div>
+<div class="demo-card">六筒</div>
+</div>
+<div class="card-group">
+<div class="demo-card">七条</div>
+<div class="demo-card">八条</div>
+<div class="demo-card">九条</div>
+</div>
+<div class="card-group">
+<div class="demo-card">东风</div>
+<div class="demo-card">东风</div>
+<div class="demo-card">东风</div>
+</div>
+<div class="card-group">
+<div class="demo-card pair">中</div>
+<div class="demo-card pair">中</div>
+</div>
+</div>
+</div>
+<div class="demo-explanation mt-3">
+<div class="alert alert-info">
+<i class="bi bi-info-circle me-2"></i>
+<strong>当前演示：</strong>基本胡牌牌型 - 三顺子 + 一刻子 + 一对子
+                            </div>
+</div>
+</div>
+</div>
+<div class="col-lg-4 mb-4">
+<div class="demo-info bg-white p-4 rounded shadow-sm">
+<h5 class="mb-3">规则说明</h5>
+<div id="ruleExplanation">
+<div class="rule-item mb-3">
+<h6 class="text-chinese-red">基本胡牌条件</h6>
+<p class="small">需要组成4个面子（顺子或刻子）+ 1个对子的标准牌型</p>
+</div>
+<div class="rule-item mb-3">
+<h6 class="text-chinese-red">顺子</h6>
+<p class="small">同花色连续的三张牌，如一二三万</p>
+</div>
+<div class="rule-item mb-3">
+<h6 class="text-chinese-red">刻子</h6>
+<p class="small">三张相同的牌，如三张东风</p>
+</div>
+<div class="rule-item">
+<h6 class="text-chinese-red">对子</h6>
+<p class="small">两张相同的牌，作为将牌</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- 数据分析 -->
+<section class="py-5" id="analysis">
+<div class="container">
+<div class="row">
+<div class="col-12">
+<h2 class="section-title text-center mb-5">
+<span class="chinese-pattern">数据可视化分析</span>
+</h2>
+</div>
+</div>
+<!-- 统计卡片 -->
+<div class="row mb-5">
+<div class="col-md-3 mb-4">
+<div class="stat-card text-center">
+<div class="stat-icon">
+<i class="bi bi-grid-3x3-gap-fill"></i>
+</div>
+<h3 class="stat-number">3</h3>
+<p class="stat-label">主要地区</p>
+</div>
+</div>
+<div class="col-md-3 mb-4">
+<div class="stat-card text-center">
+<div class="stat-icon">
+<i class="bi bi-list-check"></i>
+</div>
+<h3 class="stat-number">15+</h3>
+<p class="stat-label">规则差异点</p>
+</div>
+</div>
+<div class="col-md-3 mb-4">
+<div class="stat-card text-center">
+<div class="stat-icon">
+<i class="bi bi-trophy"></i>
+</div>
+<h3 class="stat-number">50+</h3>
+<p class="stat-label">特色牌型</p>
+</div>
+</div>
+<div class="col-md-3 mb-4">
+<div class="stat-card text-center">
+<div class="stat-icon">
+<i class="bi bi-people"></i>
+</div>
+<h3 class="stat-number">千万+</h3>
+<p class="stat-label">玩家群体</p>
+</div>
+</div>
+</div>
+<!-- 图表区域 -->
+<div class="row">
+<div class="col-lg-6 mb-4">
+<div class="chart-container bg-white p-4 rounded shadow-sm">
+<h5 class="mb-3">规则复杂度对比</h5>
+<canvas id="complexityChart"></canvas>
+</div>
+</div>
+<div class="col-lg-6 mb-4">
+<div class="chart-container bg-white p-4 rounded shadow-sm">
+<h5 class="mb-3">牌数分布对比</h5>
+<canvas id="cardCountChart"></canvas>
+</div>
+</div>
+</div>
+<div class="row">
+<div class="col-12 mb-4">
+<div class="chart-container bg-white p-4 rounded shadow-sm">
+<h5 class="mb-3">特色功能对比雷达图</h5>
+<canvas id="featureRadarChart"></canvas>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- 页脚 -->
+<footer class="bg-dark text-white py-4">
+<div class="container">
+<div class="row">
+<div class="col-md-6">
+<h5>中国地区麻将规则对比分析</h5>
+<p class="mb-0">深入探索中国传统麻将文化的地域特色与规则差异</p>
+</div>
+<div class="col-md-6 text-md-end">
+<p class="mb-0">© 2024 麻将文化研究报告</p>
+<p class="mb-0">传承中华文化，弘扬传统智慧</p>
+</div>
+</div>
+</div>
+</footer>
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<!-- 自定义脚本 -->
+<script src="js/script.js"></script>
+<div style="position: fixed; bottom: 0; left: 0; width: 100%; text-align: center; padding: 15px; background-color: #ffffff; color: #888888; font-family: Arial, sans-serif; z-index: 1000; box-shadow: 0 -2px 10px rgba(0,0,0,0.1); font-size: 14px;">内容由AI生成，不能保证真实</div></body>
+</html>
