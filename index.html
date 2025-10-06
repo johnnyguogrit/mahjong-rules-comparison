@@ -262,6 +262,9 @@
 <button class="btn btn-outline-secondary" onclick="resetFilters()">
 <i class="bi bi-arrow-clockwise me-2"></i>重置
                                 </button>
+<button class="btn btn-outline-success ms-2" onclick="exportComparison()">
+<i class="bi bi-printer me-2"></i>导出为PDF
+                                </button>
 </div>
 </div>
 </div>
@@ -281,49 +284,49 @@
 </tr>
 </thead>
 <tbody id="comparisonTableBody">
-<tr>
+<tr data-rule-type="basic">
 <td class="fw-bold bg-light">牌数</td>
 <td>136张（无花牌）</td>
 <td>144张（含花牌）</td>
 <td>108张（无字牌中的风牌和箭牌）</td>
 </tr>
-<tr>
+<tr data-rule-type="basic">
 <td class="fw-bold bg-light">起手牌</td>
 <td>庄家14张，闲家13张</td>
 <td>标准配置</td>
 <td>每人13张</td>
 </tr>
-<tr>
+<tr data-rule-type="basic">
 <td class="fw-bold bg-light">吃牌规则</td>
 <td>可吃（仅下家）</td>
 <td>可吃</td>
 <td><span class="text-danger fw-bold">不可吃牌</span></td>
 </tr>
-<tr>
+<tr data-rule-type="special">
 <td class="fw-bold bg-light">特殊要求</td>
 <td>无特殊限制</td>
 <td><span class="text-primary fw-bold">必须先敲（报听）</span></td>
 <td><span class="text-warning fw-bold">缺一门规则</span></td>
 </tr>
-<tr>
+<tr data-rule-type="special">
 <td class="fw-bold bg-light">胡牌门槛</td>
 <td>任何牌型均可胡（鸡胡）</td>
 <td><span class="text-info fw-bold">至少碰碰胡及以上番型</span></td>
 <td>需符合缺一门要求</td>
 </tr>
-<tr>
+<tr data-rule-type="scoring">
 <td class="fw-bold bg-light">计分特色</td>
 <td>番制系统（1-8番）</td>
 <td>基数+倍增率</td>
 <td>番数+底分+杠牌</td>
 </tr>
-<tr>
+<tr data-rule-type="scoring">
 <td class="fw-bold bg-light">封顶规则</td>
 <td>5番爆胡封顶</td>
 <td>40个筹码辣子封顶</td>
 <td>地区差异大</td>
 </tr>
-<tr>
+<tr data-rule-type="special">
 <td class="fw-bold bg-light">特色玩法</td>
 <td>一炮三响、杠上开花</td>
 <td>敲麻制度、包三口</td>
@@ -489,10 +492,7 @@
 </div>
 </div>
 <div class="demo-explanation mt-3">
-<div class="alert alert-info">
-<i class="bi bi-info-circle me-2"></i>
-<strong>当前演示：</strong>基本胡牌牌型 - 三顺子 + 一刻子 + 一对子
-                            </div>
+<!-- Explanation will be dynamically inserted here -->
 </div>
 </div>
 </div>

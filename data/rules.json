@@ -1,0 +1,56 @@
+{
+    "guangdong": {
+        "region": "广东",
+        "cardCount": 136,
+        "startingCards": "庄家14张，闲家13张",
+        "canEat": true,
+        "canPeng": true,
+        "canGang": true,
+        "specialRules": ["番制系统", "爆胡封顶", "一炮三响", "杠上开花"],
+        "scoringSystem": "番制系统（1-8番）",
+        "complexity": "medium",
+        "features": {
+            "strategy": 8,
+            "complexity": 7,
+            "entertainment": 8,
+            "learning": 6,
+            "popularity": 9
+        }
+    },
+    "shanghai": {
+        "region": "上海",
+        "cardCount": 144,
+        "startingCards": "标准配置",
+        "canEat": true,
+        "canPeng": true,
+        "canGang": true,
+        "specialRules": ["敲麻制度", "包三口", "花分计算", "辣子封顶"],
+        "scoringSystem": "基数+倍增率",
+        "complexity": "complex",
+        "features": {
+            "strategy": 10,
+            "complexity": 10,
+            "entertainment": 6,
+            "learning": 4,
+            "popularity": 7
+        }
+    },
+    "sichuan": {
+        "region": "四川",
+        "cardCount": 108,
+        "startingCards": "每人13张",
+        "canEat": false,
+        "canPeng": true,
+        "canGang": true,
+        "specialRules": ["缺一门", "血战到底", "刮风下雨", "换三张"],
+        "scoringSystem": "番数+底分+杠牌",
+        "complexity": "simple",
+        "features": {
+            "strategy": 6,
+            "complexity": 5,
+            "entertainment": 9,
+            "learning": 8,
+            "popularity": 8
+        }
+    }
+}

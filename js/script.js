@@ -1,172 +1,84 @@
-// 麻将规则数据
-const mahjongRulesData = {
-    guangdong: {
-        region: '广东',
-        cardCount: 136,
-        startingCards: '庄家14张，闲家13张',
-        canEat: true,
-        canPeng: true,
-        canGang: true,
-        specialRules: ['番制系统', '爆胡封顶', '一炮三响', '杠上开花'],
-        scoringSystem: '番制系统（1-8番）',
-        complexity: 'medium',
-        features: {
-            strategy: 8,
-            complexity: 7,
-            entertainment: 8,
-            learning: 6,
-            popularity: 9
-        }
-    },
-    shanghai: {
-        region: '上海',
-        cardCount: 144,
-        startingCards: '标准配置',
-        canEat: true,
-        canPeng: true,
-        canGang: true,
-        specialRules: ['敲麻制度', '包三口', '花分计算', '辣子封顶'],
-        scoringSystem: '基数+倍增率',
-        complexity: 'complex',
-        features: {
-            strategy: 10,
-            complexity: 10,
-            entertainment: 6,
-            learning: 4,
-            popularity: 7
-        }
-    },
-    sichuan: {
-        region: '四川',
-        cardCount: 108,
-        startingCards: '每人13张',
-        canEat: false,
-        canPeng: true,
-        canGang: true,
-        specialRules: ['缺一门', '血战到底', '刮风下雨', '换三张'],
-        scoringSystem: '番数+底分+杠牌',
-        complexity: 'simple',
-        features: {
-            strategy: 6,
-            complexity: 5,
-            entertainment: 9,
-            learning: 8,
-            popularity: 8
-        }
-    }
-};
+// Global data variables
+let mahjongRulesData = {};
+let demoHands = {};
 
-// 演示牌型数据
-const demoHands = {
-    basic: {
-        guangdong: {
-            cards: [
-                { group: 'sequence', cards: ['一万', '二万', '三万'] },
-                { group: 'sequence', cards: ['四筒', '五筒', '六筒'] },
-                { group: 'sequence', cards: ['七条', '八条', '九条'] },
-                { group: 'triplet', cards: ['东风', '东风', '东风'] },
-                { group: 'pair', cards: ['中', '中'] }
-            ],
-            explanation: '基本胡牌牌型 - 三顺子 + 一刻子 + 一对子，广东麻将中的鸡胡（1番）'
-        },
-        shanghai: {
-            cards: [
-                { group: 'triplet', cards: ['一万', '一万', '一万'] },
-                { group: 'triplet', cards: ['五筒', '五筒', '五筒'] },
-                { group: 'triplet', cards: ['九条', '九条', '九条'] },
-                { group: 'triplet', cards: ['东风', '东风', '东风'] },
-                { group: 'pair', cards: ['中', '中'] }
-            ],
-            explanation: '碰碰胡牌型 - 四刻子 + 一对子，上海麻将最低胡牌门槛'
-        },
-        sichuan: {
-            cards: [
-                { group: 'sequence', cards: ['一万', '二万', '三万'] },
-                { group: 'sequence', cards: ['四万', '五万', '六万'] },
-                { group: 'sequence', cards: ['七万', '八万', '九万'] },
-                { group: 'triplet', cards: ['东风', '东风', '东风'] },
-                { group: 'pair', cards: ['中', '中'] }
-            ],
-            explanation: '缺一门胡牌 - 只有万字和字牌，缺筒条两门，符合四川麻将缺一门规则'
-        }
-    },
-    special: {
-        guangdong: {
-            cards: [
-                { group: 'special', cards: ['一万', '九万', '一筒', '九筒', '一条', '九条', '东', '南', '西', '北', '中', '发', '白', '中'] }
-            ],
-            explanation: '十三幺 - 广东麻将8番牌型，由13张不同的幺九牌和字牌组成'
-        },
-        shanghai: {
-            cards: [
-                { group: 'flower', cards: ['春', '夏', '秋', '冬', '梅', '兰', '竹', '菊'] }
-            ],
-            explanation: '八朵花胡牌 - 上海麻将特色，集齐8朵花即可胡牌'
-        },
-        sichuan: {
-            cards: [
-                { group: 'sequence', cards: ['二万', '三万', '四万'] },
-                { group: 'sequence', cards: ['五万', '六万', '七万'] },
-                { group: 'triplet', cards: ['八万', '八万', '八万'] },
-                { group: 'triplet', cards: ['九万', '九万', '九万'] },
-                { group: 'pair', cards: ['一万', '一万'] }
-            ],
-            explanation: '清一色 - 四川麻将高番牌型，全部为万字牌，符合缺一门规则'
-        }
+// Function to fetch data from JSON files
+async function loadData() {
+    try {
+        const [rulesResponse, handsResponse] = await Promise.all([
+            fetch('data/rules.json'),
+            fetch('data/hands.json')
+        ]);
+        mahjongRulesData = await rulesResponse.json();
+        demoHands = await handsResponse.json();
+    } catch (error) {
+        console.error('Error loading data:', error);
     }
-};
+}
+
 
 // 页面加载完成后初始化
-document.addEventListener('DOMContentLoaded', function() {
+document.addEventListener('DOMContentLoaded', async function() {
+    await loadData();
+
     initializeCharts();
     initializeScrollSpy();
     initializeAnimations();
     
     // 设置默认演示
     updateDemo('guangdong', 'basic');
+
+    // Add event listeners that depend on data
+    initializeEventListeners();
 });
 
 // 初始化图表
 function initializeCharts() {
+    if (!mahjongRulesData.guangdong) {
+        console.error("Rules data not loaded, cannot initialize charts.");
+        return;
+    }
+
+    const regions = ['guangdong', 'shanghai', 'sichuan'];
+    const chartColors = {
+        guangdong: {
+            bg: 'rgba(220, 20, 60, 0.8)',
+            border: 'rgba(220, 20, 60, 1)',
+            radarBg: 'rgba(220, 20, 60, 0.2)'
+        },
+        shanghai: {
+            bg: 'rgba(255, 215, 0, 0.8)',
+            border: 'rgba(255, 215, 0, 1)',
+            radarBg: 'rgba(255, 215, 0, 0.2)'
+        },
+        sichuan: {
+            bg: 'rgba(60, 179, 113, 0.8)',
+            border: 'rgba(60, 179, 113, 1)',
+            radarBg: 'rgba(60, 179, 113, 0.2)'
+        }
+    };
+
+    const labels = regions.map(r => mahjongRulesData[r].region + '麻将');
+
     // 复杂度对比图表
     const complexityCtx = document.getElementById('complexityChart');
     if (complexityCtx) {
         new Chart(complexityCtx, {
             type: 'bar',
             data: {
-                labels: ['广东麻将', '上海麻将', '四川麻将'],
+                labels: labels,
                 datasets: [{
                     label: '复杂度评分',
-                    data: [7, 10, 5],
-                    backgroundColor: [
-                        'rgba(220, 20, 60, 0.8)',
-                        'rgba(255, 215, 0, 0.8)',
-                        'rgba(60, 179, 113, 0.8)'
-                    ],
-                    borderColor: [
-                        'rgba(220, 20, 60, 1)',
-                        'rgba(255, 215, 0, 1)',
-                        'rgba(60, 179, 113, 1)'
-                    ],
+                    data: regions.map(r => mahjongRulesData[r].features.complexity),
+                    backgroundColor: regions.map(r => chartColors[r].bg),
+                    borderColor: regions.map(r => chartColors[r].border),
                     borderWidth: 2
                 }]
             },
             options: {
                 responsive: true,
-                plugins: {
-                    legend: {
-                        display: false
-                    }
-                },
-                scales: {
-                    y: {
-                        beginAtZero: true,
-                        max: 10,
-                        ticks: {
-                            stepSize: 1
-                        }
-                    }
-                }
+                plugins: { legend: { display: false } },
+                scales: { y: { beginAtZero: true, max: 10, ticks: { stepSize: 1 } } }
             }
         });
     }
@@ -174,33 +86,19 @@ function initializeCharts() {
     // 牌数分布图表
     const cardCountCtx = document.getElementById('cardCountChart');
     if (cardCountCtx) {
+        const cardCountData = regions.map(r => mahjongRulesData[r].cardCount);
         new Chart(cardCountCtx, {
             type: 'doughnut',
             data: {
-                labels: ['广东麻将 (136张)', '上海麻将 (144张)', '四川麻将 (108张)'],
+                labels: labels.map((l, i) => `${l} (${cardCountData[i]}张)`),
                 datasets: [{
-                    data: [136, 144, 108],
-                    backgroundColor: [
-                        'rgba(220, 20, 60, 0.8)',
-                        'rgba(255, 215, 0, 0.8)',
-                        'rgba(60, 179, 113, 0.8)'
-                    ],
-                    borderColor: [
-                        'rgba(220, 20, 60, 1)',
-                        'rgba(255, 215, 0, 1)',
-                        'rgba(60, 179, 113, 1)'
-                    ],
+                    data: cardCountData,
+                    backgroundColor: regions.map(r => chartColors[r].bg),
+                    borderColor: regions.map(r => chartColors[r].border),
                     borderWidth: 2
                 }]
             },
-            options: {
-                responsive: true,
-                plugins: {
-                    legend: {
-                        position: 'bottom'
-                    }
-                }
-            }
+            options: { responsive: true, plugins: { legend: { position: 'bottom' } } }
         });
     }
 
@@ -211,45 +109,25 @@ function initializeCharts() {
             type: 'radar',
             data: {
                 labels: ['策略性', '复杂度', '娱乐性', '易学性', '普及度'],
-                datasets: [
-                    {
-                        label: '广东麻将',
-                        data: [8, 7, 8, 6, 9],
-                        backgroundColor: 'rgba(220, 20, 60, 0.2)',
-                        borderColor: 'rgba(220, 20, 60, 1)',
+                datasets: regions.map(r => {
+                    const d = mahjongRulesData[r];
+                    return {
+                        label: d.region + '麻将',
+                        data: [d.features.strategy, d.features.complexity, d.features.entertainment, d.features.learning, d.features.popularity],
+                        backgroundColor: chartColors[r].radarBg,
+                        borderColor: chartColors[r].border,
                         borderWidth: 2
-                    },
-                    {
-                        label: '上海麻将',
-                        data: [10, 10, 6, 4, 7],
-                        backgroundColor: 'rgba(255, 215, 0, 0.2)',
-                        borderColor: 'rgba(255, 215, 0, 1)',
-                        borderWidth: 2
-                    },
-                    {
-                        label: '四川麻将',
-                        data: [6, 5, 9, 8, 8],
-                        backgroundColor: 'rgba(60, 179, 113, 0.2)',
-                        borderColor: 'rgba(60, 179, 113, 1)',
-                        borderWidth: 2
-                    }
-                ]
+                    };
+                })
             },
             options: {
                 responsive: true,
-                scales: {
-                    r: {
-                        beginAtZero: true,
-                        max: 10,
-                        ticks: {
-                            stepSize: 2
-                        }
-                    }
-                }
+                scales: { r: { beginAtZero: true, max: 10, ticks: { stepSize: 2 } } }
             }
         });
     }
 }
+
 
 // 初始化滚动监听
 function initializeScrollSpy() {
@@ -315,30 +193,42 @@ function updateComparisonTable(regions, ruleType, complexity) {
     const tableBody = document.getElementById('comparisonTableBody');
     if (!tableBody) return;
     
-    // 根据筛选条件显示/隐藏行
     const rows = tableBody.querySelectorAll('tr');
     rows.forEach(row => {
-        const cells = row.querySelectorAll('td');
-        if (cells.length > 0) {
-            let showRow = true;
-            
-            // 根据规则类型筛选
-            if (ruleType !== 'all') {
-                const rowText = row.textContent.toLowerCase();
-                switch (ruleType) {
-                    case 'basic':
-                        showRow = rowText.includes('牌数') || rowText.includes('起手') || rowText.includes('吃牌');
-                        break;
-                    case 'special':
-                        showRow = rowText.includes('特殊') || rowText.includes('特色');
-                        break;
-                    case 'scoring':
-                        showRow = rowText.includes('计分') || rowText.includes('封顶');
-                        break;
-                }
+        const rowRuleType = row.getAttribute('data-rule-type');
+
+        // 检查规则类型是否匹配
+        const ruleTypeMatch = (ruleType === 'all') || (rowRuleType === ruleType);
+
+        // 检查地区是否至少有一个被选中
+        const regionCells = Array.from(row.querySelectorAll('td')).slice(1);
+        let regionMatch = false;
+
+        // 根据选中的地区显示/隐藏列
+        regionCells.forEach((cell, index) => {
+            const regionId = ['guangdong', 'shanghai', 'sichuan'][index];
+            if (regions.includes(regionId)) {
+                cell.style.display = '';
+                regionMatch = true; // 如果该行至少有一个地区列是显示的，则标记为匹配
+            } else {
+                cell.style.display = 'none';
             }
-            
-            row.style.display = showRow ? '' : 'none';
+        });
+
+        // 同时，处理表头
+        const headerCells = document.querySelectorAll('.comparison-table th');
+        headerCells.forEach((th, index) => {
+            if (index > 0) { // 跳过第一个“对比项目”表头
+                const regionId = ['guangdong', 'shanghai', 'sichuan'][index - 1];
+                th.style.display = regions.includes(regionId) ? '' : 'none';
+            }
+        });
+
+        // 只有当规则类型匹配且至少有一个地区列显示时，才显示该行
+        if (ruleTypeMatch) {
+            row.style.display = '';
+        } else {
+            row.style.display = 'none';
         }
     });
 }
@@ -352,7 +242,7 @@ function updateRegionCards(regions, complexity) {
         
         let showCard = regions.includes(cardRegion);
         
-        if (complexity !== 'all') {
+        if (complexity !== 'all' && mahjongRulesData[cardRegion]) {
             const cardComplexity = mahjongRulesData[cardRegion].complexity;
             showCard = showCard && cardComplexity === complexity;
         }
@@ -378,52 +268,57 @@ function resetDemo() {
 function updateDemo(region, ruleType) {
     const demoCardsContainer = document.getElementById('demoCards');
     const ruleExplanation = document.getElementById('ruleExplanation');
-    
-    if (!demoCardsContainer || !ruleExplanation) return;
-    
+    const demoExplanationContainer = document.querySelector('.demo-explanation');
+
+    if (!demoCardsContainer || !ruleExplanation || !demoHands[ruleType] || !demoExplanationContainer) return;
+
     const demoData = demoHands[ruleType] && demoHands[ruleType][region];
-    if (!demoData) return;
-    
+    if (!demoData) {
+        demoCardsContainer.innerHTML = `<div class="alert alert-warning">暂无“${document.querySelector(`#demoRule option[value='${ruleType}']`).textContent}”的演示数据。</div>`;
+        demoExplanationContainer.innerHTML = '';
+        ruleExplanation.innerHTML = '';
+        return;
+    }
+
     // 更新牌型显示
     let cardsHtml = '<div class="demo-hand">';
-    
-    if (ruleType === 'special' && region === 'guangdong' && demoData.cards[0].group === 'special') {
-        // 十三幺特殊显示
-        cardsHtml += '<div class="card-group special-hand">';
-        demoData.cards[0].cards.forEach(card => {
-            cardsHtml += `<div class="demo-card special">${card}</div>`;
-        });
-        cardsHtml += '</div>';
-    } else if (ruleType === 'special' && region === 'shanghai' && demoData.cards[0].group === 'flower') {
-        // 八朵花特殊显示
-        cardsHtml += '<div class="card-group flower-hand">';
-        demoData.cards[0].cards.forEach(card => {
-            cardsHtml += `<div class="demo-card flower">${card}</div>`;
-        });
-        cardsHtml += '</div>';
-    } else {
-        // 普通牌型显示
-        demoData.cards.forEach(group => {
-            cardsHtml += `<div class="card-group ${group.group}">`;
-            group.cards.forEach(card => {
-                const cardClass = group.group === 'pair' ? 'demo-card pair' : 'demo-card';
-                cardsHtml += `<div class="${cardClass}">${card}</div>`;
+    if (demoData.cards && demoData.cards.length > 0) {
+        // ... (card rendering logic remains the same)
+        if (demoData.cards[0].group === 'special') {
+            cardsHtml += '<div class="card-group special-hand">';
+            demoData.cards[0].cards.forEach(card => {
+                cardsHtml += `<div class="demo-card special">${card}</div>`;
             });
             cardsHtml += '</div>';
-        });
+        } else if (demoData.cards[0].group === 'flower') {
+            cardsHtml += '<div class="card-group flower-hand">';
+            demoData.cards[0].cards.forEach(card => {
+                cardsHtml += `<div class="demo-card flower">${card}</div>`;
+            });
+            cardsHtml += '</div>';
+        } else {
+            demoData.cards.forEach(group => {
+                cardsHtml += `<div class="card-group ${group.group}">`;
+                group.cards.forEach(card => {
+                    const cardClass = group.group === 'pair' ? 'demo-card pair' : 'demo-card';
+                    cardsHtml += `<div class="${cardClass}">${card}</div>`;
+                });
+                cardsHtml += '</div>';
+            });
+        }
     }
-    
     cardsHtml += '</div>';
     demoCardsContainer.innerHTML = cardsHtml;
-    
-    // 更新说明
+
+    // 更新演示说明
     const explanationHtml = `
         <div class="alert alert-info">
             <i class="bi bi-info-circle me-2"></i>
             <strong>当前演示：</strong>${demoData.explanation}
         </div>
     `;
-    
+    demoExplanationContainer.innerHTML = explanationHtml;
+
     // 更新规则说明
     const regionData = mahjongRulesData[region];
     let rulesHtml = `
@@ -431,11 +326,9 @@ function updateDemo(region, ruleType) {
             <h6 class="text-chinese-red">${regionData.region}麻将特色</h6>
             <ul class="list-unstyled">
     `;
-    
     regionData.specialRules.forEach(rule => {
         rulesHtml += `<li><i class="bi bi-check-circle text-success me-2"></i>${rule}</li>`;
     });
-    
     rulesHtml += `
             </ul>
         </div>
@@ -444,9 +337,8 @@ function updateDemo(region, ruleType) {
             <p class="small">${regionData.scoringSystem}</p>
         </div>
     `;
-    
-    ruleExplanation.innerHTML = explanationHtml + rulesHtml;
-    
+    ruleExplanation.innerHTML = rulesHtml;
+
     // 添加动画效果
     demoCardsContainer.querySelectorAll('.demo-card').forEach((card, index) => {
         card.style.animationDelay = `${index * 0.1}s`;
@@ -497,8 +389,7 @@ function debounce(func, wait) {
     };
 }
 
-// 添加事件监听器
-document.addEventListener('DOMContentLoaded', function() {
+function initializeEventListeners() {
     // 筛选器变化监听
     const filterInputs = document.querySelectorAll('.region-filters input, #ruleTypeFilter, #complexityFilter');
     filterInputs.forEach(input => {
@@ -524,7 +415,8 @@ document.addEventListener('DOMContentLoaded', function() {
             updateDemo(region, rule);
         });
     }
-});
+}
+
 
 // 页面性能优化
 window.addEventListener('load', function() {

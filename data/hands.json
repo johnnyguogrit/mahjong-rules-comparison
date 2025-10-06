@@ -1,0 +1,90 @@
+{
+    "basic": {
+        "guangdong": {
+            "cards": [
+                { "group": "sequence", "cards": ["一万", "二万", "三万"] },
+                { "group": "sequence", "cards": ["四筒", "五筒", "六筒"] },
+                { "group": "sequence", "cards": ["七条", "八条", "九条"] },
+                { "group": "triplet", "cards": ["东风", "东风", "东风"] },
+                { "group": "pair", "cards": ["中", "中"] }
+            ],
+            "explanation": "基本胡牌牌型 - 三顺子 + 一刻子 + 一对子，广东麻将中的鸡胡（1番）"
+        },
+        "shanghai": {
+            "cards": [
+                { "group": "triplet", "cards": ["一万", "一万", "一万"] },
+                { "group": "triplet", "cards": ["五筒", "五筒", "五筒"] },
+                { "group": "triplet", "cards": ["九条", "九条", "九条"] },
+                { "group": "triplet", "cards": ["东风", "东风", "东风"] },
+                { "group": "pair", "cards": ["中", "中"] }
+            ],
+            "explanation": "碰碰胡牌型 - 四刻子 + 一对子，上海麻将最低胡牌门槛"
+        },
+        "sichuan": {
+            "cards": [
+                { "group": "sequence", "cards": ["一万", "二万", "三万"] },
+                { "group": "sequence", "cards": ["四万", "五万", "六万"] },
+                { "group": "sequence", "cards": ["七万", "八万", "九万"] },
+                { "group": "triplet", "cards": ["东风", "东风", "东风"] },
+                { "group": "pair", "cards": ["中", "中"] }
+            ],
+            "explanation": "缺一门胡牌 - 只有万字和字牌，缺筒条两门，符合四川麻将缺一门规则"
+        }
+    },
+    "special": {
+        "guangdong": {
+            "cards": [
+                { "group": "special", "cards": ["一万", "九万", "一筒", "九筒", "一条", "九条", "东", "南", "西", "北", "中", "发", "白", "中"] }
+            ],
+            "explanation": "十三幺 - 广东麻将8番牌型，由13张不同的幺九牌和字牌组成"
+        },
+        "shanghai": {
+            "cards": [
+                { "group": "flower", "cards": ["春", "夏", "秋", "冬", "梅", "兰", "竹", "菊"] }
+            ],
+            "explanation": "八朵花胡牌 - 上海麻将特色，集齐8朵花即可胡牌"
+        },
+        "sichuan": {
+            "cards": [
+                { "group": "sequence", "cards": ["二万", "三万", "四万"] },
+                { "group": "sequence", "cards": ["五万", "六万", "七万"] },
+                { "group": "triplet", "cards": ["八万", "八万", "八万"] },
+                { "group": "triplet", "cards": ["九万", "九万", "九万"] },
+                { "group": "pair", "cards": ["一万", "一万"] }
+            ],
+            "explanation": "清一色 - 四川麻将高番牌型，全部为万字牌，符合缺一门规则"
+        }
+    },
+    "scoring": {
+        "guangdong": {
+            "cards": [
+                { "group": "sequence", "cards": ["一万", "二万", "三万"] },
+                { "group": "triplet", "cards": ["四万", "四万", "四万"] },
+                { "group": "triplet", "cards": ["东风", "东风", "东风"] },
+                { "group": "triplet", "cards": ["南风", "南风", "南风"] },
+                { "group": "pair", "cards": ["中", "中"] }
+            ],
+            "explanation": "计分演示：混一色对对胡。混一色(3番) + 对对胡(3番) = 6番。广东麻将有爆胡封顶（通常为5番），所以按5番计算。"
+        },
+        "shanghai": {
+            "cards": [
+                { "group": "triplet", "cards": ["一万", "一万", "一万"] },
+                { "group": "triplet", "cards": ["五筒", "五筒", "五筒"] },
+                { "group": "triplet", "cards": ["九条", "九条", "九条"] },
+                { "group": "triplet", "cards": ["东风", "东风", "东风"] },
+                { "group": "pair", "cards": ["中", "中"] }
+            ],
+            "explanation": "计分演示：碰碰胡 + 2个花。碰碰胡底分10分，2个花各加1分，共12分。如果自摸，则每家输12分；如果点炮，则点炮者输12分。"
+        },
+        "sichuan": {
+            "cards": [
+                { "group": "triplet", "cards": ["二万", "二万", "二万"] },
+                { "group": "triplet", "cards": ["五万", "五万", "五万"] },
+                { "group": "sequence", "cards": ["七万", "八万", "九万"] },
+                { "group": "gang", "cards": ["一万", "一万", "一万", "一万"] },
+                { "group": "pair", "cards": ["三万", "三万"] }
+            ],
+            "explanation": "计分演示：清一色 + 杠。清一色(2番) + 明杠(1番) = 3番。假设底分为5，则胡牌得分为 5 * (2^3) = 40分。杠牌的钱另算。"
+        }
+    }
+}
